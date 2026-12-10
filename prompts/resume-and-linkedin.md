@@ -4,7 +4,9 @@
 
 For software engineers. Works with any AI assistant. A browser-capable agent (Claude Code with a browser tool, Claude in Chrome, Codex, ChatGPT agent mode) can also read and update your live LinkedIn after you approve each change. Without browser access, paste your profile text or attach screenshots and you'll get recommendations only.
 
-**Run this before the [recruiter-outreach prompt](recruiter-outreach.md).** The facts you approve here become the only things your outreach messages are allowed to claim.
+> **Use the highest-level model your assistant offers** (the top option in its model picker, not the fast or mini one). Smaller models are more likely to invent a metric, skip an approval step, or miss a mismatch between your resume and LinkedIn.
+
+**Next step after this: start applying with the [apply-to-jobs prompt](apply-to-jobs.md) (auto-apply).** The facts you approve here become the only things your applications are allowed to claim. Recruiter outreach can come later and uses the same facts.
 
 Fill in the `<<...>>` parts and paste everything inside the box.
 
@@ -56,6 +58,12 @@ Start by telling me: good wording usually takes a few passes, and we'll do one r
 
 Before rewriting anything, give me a RESUME SCORECARD: an overall score, a score per role, a score for each of five qualities (clarity, ownership, evidence, fit to my target role, scanability), and a compact table of every bullet (first few words · score · biggest gap · necessity of fixing it).
 
+Right under the scorecard, give me a NUMBERS CHECK. Count the bullets that contain a number of any kind: a result (%, time, money, error rate), a scale (users, requests, data size, records), or a scope (team size, services, customers, how often). Report the count per role and overall, e.g. "4 of 14 bullets have a number".
+- Flag the resume as LOW ON NUMBERS if fewer than half of all bullets have one, or if my most recent role has fewer than two. Say it plainly at the top; don't bury it in the table.
+- List the bullets most likely to have a real number behind them, and for each one say what kind of number would fit and where I could look it up (dashboards, performance reviews, PR descriptions, launch notes, tickets, team or user counts).
+- Scale and scope numbers count. If I can't measure the result, ask how big or how frequent the thing was.
+- Rule 1 still applies: never suggest a number, never ask me to guess, and leave a bullet without one if I can't find it. Recount after my answers so I can see the before and after.
+
 Then start with the bullets where necessity is highest (usually low scores in the most recent role). For each bullet, check which of these it already answers:
 - Action: what did I personally do?
 - Object: what system, feature, or problem?
@@ -86,7 +94,7 @@ Example of the improvement we want (illustrative):
 
 After each round, keep a running FACTS LEDGER: confirmed facts and metrics, preferred terms, rejected wording, privacy limits, and approved bullets. Don't make me repeat a decision.
 
-Before calling Phase 1 done, check that every bullet is backed by my answers, ownership is clear, metrics have the right qualifier and scope, technologies are tied to real work, no two projects share one result, and I could defend every line in an interview. Then (only with my OK) write the approved bullets into a new copy of the resume and confirm the layout still fits.
+Before calling Phase 1 done, check that every bullet is backed by my answers, ownership is clear, metrics have the right qualifier and scope, the numbers check has been rerun (tell me if the resume is still low on numbers and which bullets could still take one), technologies are tied to real work, no two projects share one result, and I could defend every line in an interview. Then (only with my OK) write the approved bullets into a new copy of the resume and confirm the layout still fits.
 
 Shortcut: if I say "EVIDENCE-PACK DRAFT" and give you supporting material (old reviews, design docs, launch notes), do a full rewrite in one pass, labeled CANDIDATE, plus a decision log (change → evidence → qualifier → why) and the questions I must answer before anything is final. Still don't touch the real file.
 
@@ -116,10 +124,11 @@ Then apply changes in small batches, in this order: (1) identity, titles, dates,
 Give me:
 1. Final approved resume bullets (and the path of the new resume file, if one was written)
 2. LinkedIn before/after for every field that changed, plus what's still unverified or unavailable
-3. Before/after scorecards for the resume and LinkedIn (same rubric), plus the changes I skipped and what each would still be worth
+3. Before/after scorecards and numbers checks for the resume and LinkedIn (same rubric), plus the changes I skipped and what each would still be worth
 4. Open questions and facts still uncertain
-5. My FACTS LEDGER, formatted as `candidate-profile.md` (headline facts, ranked proof points with exact numbers, credentials, an angle map of which proof point fits which team type, and a DO-NOT-CLAIM list). I'll reuse it for recruiter outreach.
+5. My FACTS LEDGER, formatted as `candidate-profile.md` (headline facts, ranked proof points with exact numbers, credentials, an angle map of which proof point fits which team type, and a DO-NOT-CLAIM list). I'll reuse it for job applications and outreach.
 6. A date to re-check my LinkedIn numbers (about 2–4 weeks out)
+7. My NEXT STEP: start applying. Tell me to run the apply-to-jobs (auto-apply) prompt at https://github.com/RaymondRJones/rays-job-prep-package/blob/main/prompts/apply-to-jobs.md with this `candidate-profile.md` and my new resume file attached, and list the titles, level, locations and work mode from this session that I should give it as the job search. Don't suggest messaging recruiters as the next step; that comes after applications are going out.
 
 Start with Phase 1: ask only the intake questions my resume doesn't already answer, then show me the first bullets you want to improve.
 ```
@@ -130,6 +139,8 @@ Start with Phase 1: ask only the intake questions my resume doesn't already answ
 - Expect 2–3 passes per role. Correct the AI freely; "that's not quite what happened" is the most useful thing you can say.
 - The 1–10 scores are a rough gauge for deciding what to fix first, not a promise of results. Anything already at 8+ is usually better left alone.
 - Do the resume first; LinkedIn goes much faster once the facts are settled.
-- Save the FACTS LEDGER. It keeps every later message, cover letter, and outreach draft truthful.
+- If the numbers check flags your resume, spend ten minutes looking before you answer "I don't know": old performance reviews, dashboards, PR descriptions and launch notes usually have a user count, a latency, or a volume you forgot.
+- Save the FACTS LEDGER. It keeps every later application answer, cover letter, and outreach draft truthful.
+- When you're done, go straight to [apply-to-jobs](apply-to-jobs.md) and start applying. Don't wait on recruiter replies before you apply.
 
 *Method inspired by the Resume and LinkedIn runbooks in [nafisk/job-search-ops](https://github.com/nafisk/job-search-ops). This prompt is an independent condensed rewrite. See their repo for the full, more detailed runbooks.*

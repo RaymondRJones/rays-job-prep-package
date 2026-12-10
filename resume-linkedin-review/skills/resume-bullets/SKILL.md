@@ -1,6 +1,6 @@
 ---
 name: resume-bullets
-description: Interactively rewrite a software engineer's resume bullets so ownership, mechanism, scale and impact are clear, without inventing anything. One role or a few bullets at a time, approval before any file edit. Ends with a facts ledger (candidate-profile.md) for LinkedIn and outreach. Use when someone wants to improve, tailor, or review their resume.
+description: Interactively rewrite a software engineer's resume bullets so ownership, mechanism, scale and impact are clear, without inventing anything. One role or a few bullets at a time, approval before any file edit. Flags resumes that are low on numbers. Ends with a facts ledger (candidate-profile.md) for LinkedIn, job applications and outreach. Use when someone wants to improve, tailor, or review their resume.
 ---
 
 # Resume bullets
@@ -10,6 +10,7 @@ Goal: make real experience easier to understand, not bigger than it was.
 ## Start
 1. Read the whole resume. Ask only the intake questions it doesn't answer: target role and level; specialization (frontend/backend/full-stack/mobile/infra-platform/ML/embedded); which role to start with; a target job description (optional, don't block on it); anything that must stay private.
 2. Tell the person: good wording usually takes a few passes, and you'll go one role or a few bullets at a time.
+3. Tell them once: this review works best on the highest-level model available. If the session is on a smaller or faster model, say so and suggest switching (`/model` in Claude Code) before going on. Smaller models are more likely to invent a metric or skip an approval step.
 
 ## States (label everything)
 `CANDIDATE` (your draft) → `APPROVED` (they said yes) → `APPLIED` (written to a new file and checked). Never present a candidate as final.
@@ -30,6 +31,13 @@ Scores show where things stand and how much each change matters. They are judgme
 - Same rubric every time; rescore after approvals so before and after compare. Can't see it → "not scored", never a guess.
 
 **Resume scorecard, before any rewrite:** overall, per role, five qualities (clarity, ownership, evidence, fit to target role, scanability), and a compact table of every bullet (first few words · score · biggest gap · necessity). Start with the highest-necessity bullets, usually low scores in the most recent role.
+
+## Numbers check (right under the scorecard)
+Count the bullets that contain a number of any kind: a result (%, time, money, error rate), a scale (users, requests, data size, records), or a scope (team size, services, customers, how often). Report the count per role and overall ("4 of 14 bullets have a number").
+- **Flag the resume as LOW ON NUMBERS** if fewer than half of all bullets have one, or the most recent role has fewer than two. Say it plainly at the top, not only in the table.
+- List the bullets most likely to have a real number behind them. For each, say what kind of number would fit and where they could look it up (dashboards, performance reviews, PR descriptions, launch notes, tickets, team or user counts).
+- Scale and scope numbers count. If the result can't be measured, ask how big or how frequent the thing was.
+- Never suggest a number and never ask them to guess. If they can't find one, the bullet stays without it. Recount after their answers and at the finish.
 
 ## Per bullet
 Check which of these it already answers, and don't force all six:
@@ -77,4 +85,6 @@ With supplied evidence (reviews, design docs, launch notes): one full rewrite la
 Don't change the template, section order, page count, titles, or dates, and don't add sections, unless asked. Flag structural issues separately.
 
 ## Finish
-Check: every bullet is backed by their answers, ownership is clear, metrics have the right qualifier and scope, tech is tied to real work, no shared results across projects, and they could defend every line in an interview. With their OK, write approved bullets to a **new copy** (keep the original), render it, and confirm the layout fits. Report: state, bullets, before/after scorecard (plus skipped changes and what each is still worth), open questions, next bullets to review. Suggest `linkedin-profile-audit` next.
+Check: every bullet is backed by their answers, ownership is clear, metrics have the right qualifier and scope, the numbers check is rerun (say so if the resume is still low on numbers and which bullets could still take one), tech is tied to real work, no shared results across projects, and they could defend every line in an interview. With their OK, write approved bullets to a **new copy** (keep the original), render it, and confirm the layout fits. Report: state, bullets, before/after scorecard and numbers check (plus skipped changes and what each is still worth), open questions, next bullets to review.
+
+**Next step:** suggest `linkedin-profile-audit` if their LinkedIn hasn't been audited. Once the resume and LinkedIn are settled, point them to **`apply-to-jobs`** (auto-apply, in the `job-applications` plugin) with the new resume file and `candidate-profile.md`, and give them the titles, level, locations and work mode to use as the search. Don't suggest messaging recruiters as the next step; outreach comes after applications are going out.

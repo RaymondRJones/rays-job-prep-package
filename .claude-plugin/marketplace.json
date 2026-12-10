@@ -12,19 +12,19 @@
       "description": "Step 1: sharpen resume bullets and audit/update your LinkedIn, truthfully and with your approval, and build a LinkedIn banner from your strongest numbers. Outputs candidate-profile.md."
     },
     {
+      "name": "job-applications",
+      "source": "./job-applications",
+      "description": "Step 2: fill job applications in Chrome with the Simplify extension, answer leftover questions from your verified profile and a growing answer bank, and stop for your review before Submit unless you choose submit-without-review. Saves what each company was told and builds a recruiter-screen brief when one replies."
+    },
+    {
       "name": "linkedin-recruiter-outreach",
       "source": "./linkedin-recruiter-outreach",
-      "description": "Step 2: find, research and draft personalized outreach to tech recruiters (Sales Navigator) and to founders of hiring YC/seed-stage startups, with a launcher page and progress checklist. Drafts only; you review and send."
+      "description": "Steps 3 and 5: find, research and draft personalized outreach to tech recruiters (Sales Navigator) and to founders of hiring YC/seed-stage startups, with a launcher page and progress checklist. Drafts only; you review and send."
     },
     {
       "name": "hiring-monitor",
       "source": "./hiring-monitor",
-      "description": "Step 3: every ~6h, find people at your target companies posting 'my team is hiring', keep them in a leads list for outreach, and flag new matching jobs. Never contacts anyone."
-    },
-    {
-      "name": "job-applications",
-      "source": "./job-applications",
-      "description": "Step 5: fill job applications in Chrome with the Simplify extension, answer leftover questions from your verified profile and a growing answer bank, and stop for your review before Submit unless you choose submit-without-review. Saves what each company was told and builds a recruiter-screen brief when one replies."
+      "description": "Step 4: every ~6h, find people at your target companies posting 'my team is hiring', keep them in a leads list for outreach, and flag new matching jobs. Never contacts anyone."
     }
   ]
 }

@@ -8,6 +8,8 @@ description: Audit a software engineer's LinkedIn profile against their resume a
 ## Inputs
 Resume (ideally approved bullets / `candidate-profile.md` from `resume-bullets`), target titles and level, specialization, locations and work modes, career stage (experienced / new grad / career changer / returning). Live access: open linkedin.com in the browser tool and **let them log in themselves**. Never ask for passwords, codes, or cookies. Without a browser: work from pasted text or screenshots, and mark live-only fields "unavailable".
 
+Tell them once: this audit works best on the highest-level model available. If the session is on a smaller or faster model, say so and suggest switching (`/model` in Claude Code) before going on.
+
 Also ask (skip what's known): Open to Work public or recruiters-only? Is the current employer safe to show? Anything private (salary, internal project names, job-search status)? Are live edits allowed after approval, or recommendations only?
 
 ## Rules
@@ -58,3 +60,5 @@ Order: (1) identity, titles, dates, location, privacy; (2) Open to Work, prefere
 
 ## Finish
 Before/after for every changed field; before/after scorecard (same rubric) with skipped changes and what each is still worth; what's unverified or unavailable; open questions; an updated `candidate-profile.md`; a re-check date 2–4 weeks out for the baseline numbers.
+
+**Next step:** tell them to start applying with **`apply-to-jobs`** (auto-apply, in the `job-applications` plugin), using the approved resume and `candidate-profile.md`, and give them the titles, level, locations and work mode from the audit to use as the search. Don't suggest messaging recruiters as the next step; outreach comes after applications are going out.
