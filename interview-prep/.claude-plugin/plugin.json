@@ -1,0 +1,9 @@
+{
+  "name": "interview-prep",
+  "version": "0.1.0",
+  "description": "Review a system design mock interview from a recording, transcript or whiteboard: rebuild the design as presented, score it 1 to 10 overall and per dimension against a senior bar, quote what was said that was factually wrong next to the correct version, and list what a senior answer would have done instead. Based on Hello Interview's delivery framework and per-level expectations.",
+  "author": {
+    "name": "Raymond Jones",
+    "url": "https://github.com/RaymondRJones"
+  }
+}

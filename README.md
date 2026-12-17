@@ -12,6 +12,7 @@ AI-agent tools for a tech job search. Bring your resume; your AI does the legwor
 | 3 | [**Recruiter outreach**](prompts/recruiter-outreach.md) | Technical recruiters at your target companies found in Sales Navigator, researched for fit, with personalized InMail drafts typed in and left unsent for you to review |
 | 4 | [**Hiring-post monitor**](prompts/hiring-post-monitor.md) | Every ~6 hours, finds people at your watchlist companies posting "my team is hiring" on LinkedIn/X (hiring managers, team members, recruiters), keeps the ones that fit your profile in a leads list for later outreach, and flags new matching jobs on public boards. Never contacts anyone. Add or remove companies by chatting |
 | 5 | [**Startup founders**](prompts/startup-founders.md) | Hiring YC startups and companies that just raised a seed round, a short brief on what each one needs, the founder who owns the hire (with their Sales Navigator link), and a connection note + InMail drafted for each. Never sends |
+| 6 | [**System design mock review**](prompts/system-design-review.md) | A review of a system design mock interview from its recording or transcript: the design rebuilt as presented, a score out of 10 overall and per dimension against a senior bar, the candidate's factually wrong statements quoted next to the correct version, and what a senior answer would have done. Based on [Hello Interview](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)'s delivery framework and per-level expectations |
 
 Fill in the `<<...>>` parts and paste the prompt into any AI assistant. Step 1 works in plain chat; LinkedIn edits and step 3 need an agent that can control a browser (Claude Code with a browser tool, Claude in Chrome, Codex, ChatGPT agent mode). Step 2 needs an agent that works inside your own Chrome, because that is where the Simplify extension lives.
 
@@ -28,6 +29,7 @@ Every step comes in two forms with the same instructions:
 /plugin install job-applications@rays-job-prep-package
 /plugin install linkedin-recruiter-outreach@rays-job-prep-package
 /plugin install hiring-monitor@rays-job-prep-package
+/plugin install interview-prep@rays-job-prep-package
 ```
 
 | Plugin | Skills / commands | Try saying |
@@ -36,6 +38,7 @@ Every step comes in two forms with the same instructions:
 | `job-applications` | `apply-to-jobs`, `recruiter-screen-prep` | "Find new backend jobs posted this week and apply to them" · "I have a recruiter screen with Stripe on Thursday, prep me" |
 | `linkedin-recruiter-outreach` | `recruiter-outreach`, `candidate-profile`, `recruiter-search`, `recruiter-enrich`, `inmail-drafts`, `startup-founders` | "Use recruiter-outreach. Targets: Stripe, Google, NVIDIA. Seattle + Bay Area. Skip Amazon." |
 | `hiring-monitor` | `hiring-monitor`, `/hiring-monitor add\|remove\|list\|run\|leads\|pause` | "/hiring-monitor add Databricks", then "/loop 6h /hiring-monitor run" |
+| `interview-prep` | `system-design-interview-review` | "Review the mock interview at ~/Downloads/mock.mp4 against the senior bar" |
 
 The `SKILL.md` folders follow the open Agent Skills format, so other agents that support skills can use them by copying the folder into their skills directory.
 
@@ -56,3 +59,4 @@ The `SKILL.md` folders follow the open Agent Skills format, so other agents that
 - Google Chrome with the Simplify extension, signed in (step 2 only)
 - If Claude Code runs inside another app and can't see Chrome, add `"env": {"CLAUDE_CODE_ENABLE_CFC": "1"}` to `~/.claude/settings.json` and start a new session (in a terminal, `claude --chrome` does the same)
 - Python 3 (optional, for the list-building script)
+- `ffmpeg` and the `openai-whisper` command line tool (step 6, only when reviewing a recording instead of a transcript)
